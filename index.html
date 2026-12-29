@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf9f5" />
+    <script>
+      // Fica aqui, antes dos estilos, para a tela não piscar na cor errada ao abrir.
+      const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)')
+      window.aplicarTema = () => {
+        const escolhido = localStorage.getItem('tema')
+        const escuro = escolhido ? escolhido === 'escuro' : sistemaEscuro.matches
+        document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro'
+        document.querySelector('meta[name="theme-color"]').content = escuro ? '#262624' : '#faf9f5'
+      }
+      aplicarTema()
+      sistemaEscuro.addEventListener('change', aplicarTema)
+    </script>
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MacroLog" />
+    <title>MacroLog</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

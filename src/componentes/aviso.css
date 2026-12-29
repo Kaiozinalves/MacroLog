@@ -1,0 +1,4 @@
+.aviso-area { position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(6rem + env(safe-area-inset-bottom)); display: grid; justify-items: center; padding: 0 var(--margem); pointer-events: none; }
+.aviso { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 31.5rem; min-height: 3.25rem; padding: 0.25rem 1.25rem; border-radius: 999px; pointer-events: auto; animation: surgir 460ms var(--mola); }
+@keyframes surgir { from { opacity: 0; transform: translateY(1rem) scale(0.9); } }
+.aviso button { min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }

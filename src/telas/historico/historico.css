@@ -1,0 +1,54 @@
+.historico { display: flex; flex-direction: column; }
+.historico main { flex: 1; padding: 0.5rem var(--margem) 1.5rem; }
+.historico h2 { font-size: 1.0625rem; }
+.historico-semana { display: flex; align-items: center; justify-content: space-between; padding: calc(0.5rem + env(safe-area-inset-top)) 0.5rem 0.25rem; }
+.historico .segmentos label { padding: 0 0.25rem; font-size: 0.875rem; }
+
+.grafico, .resumo, .historico-atividades { margin-top: 0.75rem; padding: 1rem; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.grafico { --cor: var(--destaque); }
+.grafico .proteina, .resumo .proteina { --cor: var(--proteina); }
+.grafico .carboidrato, .resumo .carboidrato { --cor: var(--carboidrato); }
+.grafico .gordura, .resumo .gordura { --cor: var(--gordura); }
+.grafico-legenda { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.75rem; white-space: nowrap; color: var(--tinta-2); }
+.grafico-legenda ul { display: flex; gap: 0.625rem; }
+.grafico-legenda li::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.3125rem; border-radius: 50%; background: var(--cor); }
+.grafico-legenda p { display: flex; align-items: center; gap: 0.375rem; margin-left: auto; }
+.grafico-legenda i { width: 1.25rem; border-top: 2px dashed var(--tinta-2); }
+.grafico-dias { display: grid; grid-template-columns: repeat(7, 1fr); }
+.grafico-dias button { display: grid; border-radius: 0.5rem; }
+.grafico-coluna { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 11rem; border-bottom: 1px solid var(--contorno); }
+.grafico-barra { width: 1.375rem; border-radius: 0.25rem 0.25rem 0 0; background: var(--cor); transition: height 520ms var(--mola); }
+[data-juntas] { gap: 2px; }
+[data-juntas] .grafico-barra { width: 0.625rem; border-radius: 0.1875rem 0.1875rem 0 0; }
+.grafico-linha { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--tinta-2); outline: 1px solid var(--cartao); }
+.grafico-dia { padding: 0.5rem 0; font-size: 0.8125rem; color: var(--tinta-2); }
+.grafico-dias [aria-pressed='true'] .grafico-dia { font-weight: 600; color: var(--tinta); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.grafico-dias:has([aria-pressed='true']) [aria-pressed='false'] .grafico-barra { opacity: 0.35; }
+.grafico-dias button:disabled .grafico-dia { opacity: 0.7; }
+
+.aderencia { margin-bottom: 1.5rem; }
+.aderencia strong { font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.03em; }
+.aderencia p + p { color: var(--tinta-2); margin-top: 0.25rem; font-size: 0.875rem; }
+.resumo h2 + .aderencia { margin: 0.5rem 0 0.75rem; }
+.resumo h2 span { margin-left: 0.25rem; font-size: 0.875rem; font-weight: 400; color: var(--tinta-2); }
+.resumo table { width: 100%; margin-top: 0.375rem; border-collapse: collapse; }
+.resumo tbody tr + tr { border-top: 1px solid var(--linha); }
+.resumo th, .resumo td { padding: 0.625rem 0; font-weight: 400; text-align: right; white-space: nowrap; }
+.resumo tbody th { text-align: left; }
+.resumo tbody th::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; background: var(--cor, var(--destaque)); }
+.resumo td:nth-child(2) { font-weight: 600; }
+.resumo td:last-child { padding-left: 0.5rem; font-size: 0.8125rem; color: var(--tinta-2); }
+.resumo .botao { width: 100%; margin-top: 1rem; }
+.historico-vazio { margin-top: 0.75rem; padding: 1rem; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); box-shadow: var(--sombra-cartao); color: var(--tinta-2); }
+
+.historico-atividades > div { margin-top: 0.875rem; }
+.historico-atividades div > p { display: flex; justify-content: space-between; }
+.historico-atividades div > p span { font-size: 0.875rem; color: var(--tinta-2); }
+.historico-atividades ul { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 0.375rem; }
+.historico-atividades li { display: grid; place-items: center; justify-self: center; width: 2rem; height: 2rem; border: 1.5px solid transparent; border-radius: 50%; font-size: 0.8125rem; color: var(--tinta-2); }
+.historico-atividades li[data-planejado] { border-color: var(--contorno); color: var(--tinta); }
+.historico-atividades li[data-feito] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+.legenda { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.875rem; font-size: 0.8125rem; color: var(--tinta-2); }
+.legenda i { width: 0.75rem; height: 0.75rem; border: 1.5px solid var(--contorno); border-radius: 50%; }
+.legenda i + i, .legenda i:last-of-type { margin-left: 0.5rem; }
+.legenda i[data-feito] { border-color: var(--destaque); background: var(--destaque); }

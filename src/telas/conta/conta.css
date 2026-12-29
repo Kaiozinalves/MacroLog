@@ -1,0 +1,12 @@
+.conta { max-width: 26rem; padding: calc(4rem + env(safe-area-inset-top)) var(--margem) 2rem; }
+.conta h1 { margin-bottom: 1.75rem; font-size: 1.75rem; letter-spacing: -0.02em; }
+.conta h1 + p { margin-bottom: 1.5rem; }
+.conta .formulario { padding: 0; }
+.conta .botao { width: 100%; margin-top: 0.5rem; }
+.conta a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-underline-offset: 0.2em; }
+.conta-outra { margin-top: 1rem; color: var(--tinta-2); }
+.conta-outra a { color: var(--tinta); }
+.senha { position: relative; }
+.formulario .senha input { padding-right: 5.5rem; }
+.senha button { position: absolute; top: 0; right: 0; height: 3rem; padding: 0 0.875rem; font-size: 0.9375rem; }
+.formulario > .erro { margin: 0 0 0.75rem; }

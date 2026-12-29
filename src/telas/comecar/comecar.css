@@ -1,0 +1,6 @@
+.comecar { display: flex; flex-direction: column; }
+.comecar .topo span { color: var(--tinta-2); }
+.comecar .formulario { flex: 1; display: flex; flex-direction: column; }
+.comecar h1 { margin: 1rem 0 1.5rem; font-size: 1.75rem; letter-spacing: -0.02em; }
+.comecar h1 + p { margin-bottom: 1.5rem; color: var(--tinta-2); }
+.comecar footer { margin-top: auto; }

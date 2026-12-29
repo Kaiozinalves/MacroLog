@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light;
+  --fundo: oklch(0.9818 0.0054 95.0986);
+  --cartao: oklch(0.9818 0.0054 95.0986);
+  --campo: oklch(1 0 0);
+  --fundo-2: oklch(0.9245 0.0138 92.9892);
+  --linha: oklch(0.869 0.005 56.366);
+  --tinta: oklch(0.145 0 0);
+  --tinta-2: oklch(0.5 0.013 58.071);
+  --contorno: oklch(0.65 0.01 58.071);
+  --destaque: oklch(0.554 0.046 257.417);
+  --sobre-destaque: oklch(1 0 0);
+  --destaque-suave: oklch(1 0 0);
+  --destaque-ativo: oklch(0.45 0.046 257.417);
+  /* Matizes dos gráficos do estilo, em tons que se distinguem também com daltonismo. */
+  --proteina: oklch(0.588 0.158 241.966);
+  --carboidrato: oklch(0.64 0.125 80);
+  --gordura: oklch(0.48 0.19 300);
+  --alerta: oklch(0.5 0.18 27);
+
+  --lente: oklch(1 0 0);
+  --lente-da-barra: rgb(0 0 0 / 0.09);
+  --veu: rgb(0 0 0 / 0.28);
+  --vidro: 255 255 255;
+  --brilho: 1;
+  --sombra: 1;
+  --sombra-cartao: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+
+  --margem: 1.25rem;
+  --raio: 0.75rem;
+  --mola: linear(0, 0.089, 0.274, 0.477, 0.656, 0.795, 0.893, 0.957, 0.994, 1.012, 1.019, 1.019, 1.016, 1.012, 1.009, 1.005, 1.003, 1.001, 1, 1, 1, 1, 1, 1, 1);
+
+  font: 100%/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: oklch(0.2679 0.0036 106.6427);
+  --cartao: oklch(0.2679 0.0036 106.6427);
+  --campo: oklch(0.3085 0.0035 106.6039);
+  --fundo-2: oklch(0.2213 0.0038 106.707);
+  --linha: oklch(0.3618 0.0101 106.8928);
+  --tinta: oklch(0.9818 0.0054 95.0986);
+  --tinta-2: oklch(0.7713 0.0169 99.0657);
+  --contorno: oklch(0.56 0.0113 100.2195);
+  --destaque: oklch(0.901 0.058 230.902);
+  --sobre-destaque: oklch(0.145 0 0);
+  --destaque-suave: oklch(0.3085 0.0035 106.6039);
+  --destaque-ativo: oklch(0.8 0.058 230.902);
+  --proteina: oklch(0.746 0.14 232.661);
+  --carboidrato: oklch(0.8 0.13 88);
+  --gordura: oklch(0.62 0.17 300);
+  --alerta: oklch(0.7 0.17 25.3313);
+
+  --lente: oklch(0.4 0.0101 106.8928);
+  --lente-da-barra: rgb(255 255 255 / 0.13);
+  --veu: rgb(0 0 0 / 0.55);
+  --vidro: 62 62 58;
+  --brilho: 0.3;
+  --sombra: 2.2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-size: inherit; font-weight: 600; }
+
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+.tela { max-width: 34rem; min-height: 100dvh; margin: 0 auto; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.numero { font-variant-numeric: tabular-nums; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  font-weight: 600;
+  transition: scale 320ms var(--mola);
+}
+.botao:active { background: var(--destaque-ativo); scale: 0.97; }
+
+.botao-secundario { background: none; border: 1px solid var(--contorno); color: var(--tinta); }
+.botao-secundario:active { background: var(--fundo-2); }
+
+.segmentos { --raio-da-lente: 0.375rem; display: grid; grid-auto-flow: column; grid-auto-columns: auto; margin: 0; padding: 0.1875rem; border: 0; border-radius: 0.5rem; background: var(--fundo-2); }
+.segmentos label { position: relative; display: grid; place-items: center; min-height: 2.375rem; padding: 0 0.75rem; border-radius: 0.375rem; font-weight: 500; color: var(--tinta-2); cursor: pointer; transition: color 160ms; -webkit-tap-highlight-color: transparent; }
+.segmentos label:has(:checked) { color: var(--tinta); }
+.segmentos label:has(:focus-visible) { outline: 2px solid var(--destaque); }
+
+.botao-icone {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+.botao-icone:active { background: var(--fundo-2); }
+.botao-icone:disabled { color: var(--linha); background: none; }
+
+.falha-geral { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: var(--margem); }
+.falha-geral h1 { font-size: 1.375rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

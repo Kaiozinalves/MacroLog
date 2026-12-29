@@ -1,0 +1,7 @@
+.andamento { padding: 0 var(--margem) 1.5rem; }
+.andamento h2 { margin: 1.25rem 0 1rem; font-size: 1.1875rem; }
+.andamento [role='alert'] h2 { margin-bottom: 0.25rem; }
+.andamento p { margin-bottom: 1.5rem; color: var(--tinta-2); }
+.andamento .botao { width: 100%; margin-bottom: 0.75rem; }
+.esqueleto { height: 1.25rem; margin-bottom: 1.25rem; border-radius: 0.25rem; background: var(--fundo-2); animation: pulsar 1.2s ease-in-out infinite alternate; }
+@keyframes pulsar { to { background: var(--linha); } }

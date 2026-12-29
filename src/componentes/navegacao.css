@@ -1,0 +1,11 @@
+.barra-flutuante { position: fixed; z-index: 2; left: 0; right: 0; bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 0.625rem; padding: 0 var(--margem); pointer-events: none; }
+.barra-flutuante > * { pointer-events: auto; }
+.navegacao { --cor-da-lente: var(--lente-da-barra); --sombra-da-lente: inset 0.5px 0.5px 1px rgb(255 255 255 / calc(0.8 * var(--brilho))), inset 0 0 0 0.5px rgb(0 0 0 / 0.05); display: grid; grid-template-columns: repeat(3, 1fr); flex: 1; max-width: 22rem; height: 4rem; padding: 0.25rem; border-radius: 999px; }
+/* O vidro fica num irmão dos ícones: assim a gota também enxerga a página atrás da barra. */
+.navegacao-fundo { position: absolute; inset: 0; border-radius: 999px; }
+.navegacao a { display: grid; align-content: center; justify-items: center; gap: 0.0625rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; color: var(--tinta); text-decoration: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.navegacao a svg { transition: scale 320ms var(--mola); }
+.navegacao [aria-current] svg { scale: 1.08; }
+.adicionar { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; transition: scale 320ms var(--mola); }
+.adicionar:active { scale: 0.92; }
+.tela.com-barra main { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }

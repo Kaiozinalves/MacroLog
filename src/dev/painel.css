@@ -1,0 +1,5 @@
+.painel main { display: grid; gap: 0.75rem; padding: 0.75rem var(--margem); }
+.painel fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+.painel legend { font-weight: 600; }
+.painel label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; }
+.painel input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--destaque); }

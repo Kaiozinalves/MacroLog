@@ -1,0 +1,18 @@
+.configuracoes { display: flex; flex-direction: column; }
+.configuracoes main { flex: 1; padding: 0 var(--margem) 1.5rem; }
+.configuracoes > h1 { padding: calc(1.25rem + env(safe-area-inset-top)) var(--margem) 0.75rem; font-size: 1.75rem; letter-spacing: -0.02em; }
+.configuracoes ul { padding: 0 1rem; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); box-shadow: var(--sombra-cartao); }
+.configuracoes li + li { border-top: 1px solid var(--linha); }
+.configuracoes li a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; padding: 0.75rem 0; font-weight: 600; text-decoration: none; color: inherit; }
+.configuracoes li a:active { color: var(--tinta-2); }
+.configuracoes li svg { flex: none; color: var(--tinta-2); }
+.configuracoes small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--tinta-2); }
+.configuracoes-conta { margin-top: 2rem; }
+.configuracoes-conta p { margin-bottom: 0.75rem; color: var(--tinta-2); overflow-wrap: anywhere; }
+.configuracoes main .botao { width: 100%; }
+.configuracoes main > .botao { margin-top: 1rem; }
+.formulario > .observacao { margin: 1.25rem 0 0; color: var(--tinta-2); }
+.formulario .excluir { display: block; min-height: 2.75rem; margin: 1.25rem auto 0; padding: 0 1rem; color: var(--alerta); }
+.configuracoes-tema { margin-top: 1.75rem; }
+.configuracoes-tema .segmentos { grid-auto-columns: 1fr; margin: 0.5rem 0; }
+.configuracoes-tema p { font-size: 0.875rem; color: var(--tinta-2); }

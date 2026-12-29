@@ -1,0 +1,7 @@
+.linha-de-macros { display: flex; gap: 0.875rem; font-size: 0.875rem; color: var(--tinta-2); white-space: nowrap; }
+.linha-de-macros.compacta { gap: 0.625rem; }
+.linha-de-macros div { display: flex; align-items: center; gap: 0.25rem; }
+.linha-de-macros div::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor); }
+.linha-de-macros .proteina { --cor: var(--proteina); }
+.linha-de-macros .carboidrato { --cor: var(--carboidrato); }
+.linha-de-macros .gordura { --cor: var(--gordura); }

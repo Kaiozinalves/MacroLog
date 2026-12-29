@@ -1,0 +1,8 @@
+.topo-fixo { position: sticky; top: 0; z-index: 2; pointer-events: none; }
+.topo-fixo > * { position: relative; pointer-events: auto; }
+.topo-fixo::before { content: ''; position: absolute; inset: 0 0 -1rem; background: linear-gradient(color-mix(in srgb, var(--fundo) 85%, transparent) 30%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
+.topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(0.5rem + env(safe-area-inset-top)) var(--margem) 0.875rem; }
+.topo button { justify-self: start; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-weight: 500; transition: scale 320ms var(--mola); }
+.topo button:active, .topo-fixo .botao-icone:active { scale: 0.93; }
+.topo-fixo .botao-icone { transition: scale 320ms var(--mola); }
+.topo-fixo .botao-icone:disabled { visibility: hidden; }
